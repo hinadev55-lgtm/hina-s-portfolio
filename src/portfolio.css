@@ -344,3 +344,14 @@ body {
   from { opacity: .3; translate: 0 16px; }
   to { opacity: 1; translate: 0 0; }
 }
+
+.projects-section { padding-block: clamp(3rem, 7vw, 6rem); }
+.projects-section h2 { font: 400 clamp(2.5rem, 5vw, 4rem)/1 "Instrument Serif", Georgia, serif; margin: 0 0 1.25rem; }
+.project-card { max-width: 44rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); transition: border-color .22s, box-shadow .22s; }
+.project-card:hover, .project-card:focus-within { border-color: var(--accent); box-shadow: var(--shadow); }
+.project-card a { display: block; border-radius: inherit; color: var(--ink); text-decoration: none; }
+.project-card img { display: block; width: 100%; height: auto; border-radius: 1rem 1rem 0 0; border-bottom: 1px solid var(--line); }
+.project-card-copy { padding: 1.25rem; }
+.project-card-copy h3 { margin: 0 0 .4rem; font-size: 1.25rem; font-weight: 700; }
+.project-card-copy p { color: var(--muted); margin: 0 0 .8rem; }
+.project-card-copy span { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
