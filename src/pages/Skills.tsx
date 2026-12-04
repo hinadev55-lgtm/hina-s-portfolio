@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 const skillCategories: Record<string, { name: string; level?: number; icon: string; focus: string }[]> = {
   'MERN Stack': [
@@ -37,7 +37,24 @@ const categories = Object.entries(skillCategories)
 const slides = [...categories, categories[0]]
 
 export default function Skills() {
-  const [paused, setPaused] = useState(false)
+  const track = useRef<HTMLDivElement>(null)
+  const [active, setActive] = useState(0)
+  const slideDuration = 10000
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const time = track.current?.getAnimations()[0]?.currentTime
+      if (typeof time === 'number') setActive(Math.floor(time / slideDuration) % categories.length)
+    }, 100)
+    return () => window.clearInterval(timer)
+  }, [])
+
+  function selectCategory(index: number) {
+    const animation = track.current?.getAnimations()[0]
+    if (animation) animation.currentTime = index * slideDuration
+    else document.getElementById('skills-category-' + index)?.scrollIntoView({ block: 'nearest' })
+    setActive(index)
+  }
 
   return (
     <div>
@@ -46,16 +63,20 @@ export default function Skills() {
         <p>Full-stack development, AI systems and automation, and computer science.</p>
       </header>
       <div className="portfolio-shell skills-carousel">
-        <button type="button" className="portfolio-button secondary-button skills-pause"
-          aria-controls="skills-track" onClick={() => setPaused(!paused)}>
-          {paused ? 'Resume skills slideshow' : 'Pause skills slideshow'}
-        </button>
+        <div className="skills-category-buttons" aria-label="Skills categories">
+          {categories.map(([name], index) => (
+            <button key={name} type="button" aria-pressed={active === index}
+              aria-controls="skills-track" onClick={() => selectCategory(index)}>
+              {name}
+            </button>
+          ))}
+        </div>
         <div className="skills-viewport">
-          <div id="skills-track" className="skills-track" data-paused={paused}>
+          <div id="skills-track" className="skills-track" ref={track}>
             {slides.map(([category, skills], index) => {
               const duplicate = index === categories.length
               return (
-                <section key={index} className="skills-slide" data-duplicate={duplicate} aria-hidden={duplicate || undefined}>
+                <section key={index} id={duplicate ? undefined : "skills-category-" + index} className="skills-slide" data-duplicate={duplicate} aria-hidden={duplicate || undefined}>
                   <h3>{category}</h3>
                   <ul className="skills-grid">
                     {skills.map(({ name, icon, focus, level }) => (

@@ -357,7 +357,7 @@ body {
 .project-card-copy span { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 
 .skills-carousel { padding-block: 2.5rem 4.5rem; }
-.skills-pause, .skills-slide[data-duplicate="true"] { display: none; }
+
 .skills-slide { padding: .6rem .4rem 1.25rem; }
 .skills-slide h3 { width: fit-content; margin: 0 auto 1.5rem; padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--tint); color: var(--accent); font-weight: 700; text-align: center; }
 .skills-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .85rem; margin: 0; padding: 0; list-style: none; }
@@ -375,17 +375,25 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .skills-pause { display: flex; margin: 0 auto 1.25rem; }
   .skills-viewport { overflow: hidden; }
-  .skills-track { display: flex; animation: skills-walk 28s infinite; }
-  .skills-track[data-paused="true"] { animation-play-state: paused; }
+  .skills-track { display: flex; animation: skills-walk 40s infinite; }
   .skills-slide, .skills-slide[data-duplicate="true"] { display: block; flex: 0 0 100%; min-width: 0; }
 }
 
-@keyframes skills-walk {
-  0%, 21% { transform: translateX(0); }
-  25%, 46% { transform: translateX(-100%); }
-  50%, 71% { transform: translateX(-200%); }
-  75%, 96% { transform: translateX(-300%); }
-  100% { transform: translateX(-400%); }
+
+.skills-category-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: .65rem; margin-bottom: 1.25rem; }
+.skills-category-buttons button { padding: .65rem 1rem; border-radius: 2rem; border: 2px solid var(--line); background: var(--surface); color: var(--muted); font-weight: 700; font-size: .875rem; transition: background-color .35s, border-color .35s, color .35s; }
+.skills-category-buttons button[aria-pressed="true"] { background: var(--button); border-color: var(--accent); color: #fff; }
+@media (prefers-reduced-motion: no-preference) {
+  .skills-slide h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); padding: 0; margin: 0; border: 0; }
+  @keyframes skills-walk {
+    0%, 19% { transform: translateX(0); }
+    25%, 44% { transform: translateX(-100%); }
+    50%, 69% { transform: translateX(-200%); }
+    75%, 94% { transform: translateX(-300%); }
+    100% { transform: translateX(-400%); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-slide[data-duplicate='true'] { display: none; }
 }
