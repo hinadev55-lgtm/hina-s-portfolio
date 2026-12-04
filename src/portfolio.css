@@ -397,3 +397,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .skills-slide[data-duplicate='true'] { display: none; }
 }
+
+.skills-brand-icon { flex: 0 0 28px; object-fit: contain; padding: 3px; border-radius: .4rem; background: #fff; }
+

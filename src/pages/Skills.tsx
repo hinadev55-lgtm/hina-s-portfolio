@@ -1,6 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
+import cursorLogo from '../assets/skill-icons/cursor.svg'
+import antigravityLogo from '../assets/skill-icons/antigravity.svg'
+import lovableLogo from '../assets/skill-icons/lovable.svg'
+import boltLogo from '../assets/skill-icons/bolt.svg'
+import codexLogo from '../assets/skill-icons/codex.svg'
+import claudeLogo from '../assets/skill-icons/claude.svg'
+import anthropicLogo from '../assets/skill-icons/anthropic.svg'
+import openaiLogo from '../assets/skill-icons/openai.svg'
 
-const skillCategories: Record<string, { name: string; level?: number; icon: string; focus: string }[]> = {
+const skillCategories: Record<string, { name: string; level?: number; icon: string; logo?: string; focus: string }[]> = {
   'MERN Stack': [
     { name: 'React', level: 98, icon: '⚛️', focus: 'Hooks, Redux, Context API' },
     { name: 'Node.js', level: 92, icon: '🟢', focus: 'Express, REST APIs, Auth' },
@@ -25,14 +33,14 @@ const skillCategories: Record<string, { name: string; level?: number; icon: stri
     { name: 'Automation Reliability', icon: '◇', focus: 'Retries, error handling, and workflow monitoring' },
   ],
   'Tools & Dev': [
-    { name: 'Cursor', icon: '◇', focus: 'AI-assisted code editing' },
-    { name: 'Google Antigravity', icon: '◇', focus: 'Agent-assisted development' },
-    { name: 'Lovable', icon: '◇', focus: 'AI web app prototyping' },
-    { name: 'Bolt AI', icon: '◇', focus: 'Browser-based app development' },
-    { name: 'Codex', icon: '◇', focus: 'Coding agent workflows' },
-    { name: 'Claude', icon: '◇', focus: 'AI-assisted coding and analysis' },
-    { name: 'Anthropic', icon: '◇', focus: 'Claude tooling and APIs' },
-    { name: 'OpenAI', icon: '◇', focus: 'AI tooling and APIs' },
+    { name: 'Cursor', level: 100, icon: '', logo: cursorLogo, focus: 'AI-assisted code editing' },
+    { name: 'Google Antigravity', level: 100, icon: '', logo: antigravityLogo, focus: 'Agent-assisted development' },
+    { name: 'Lovable', level: 100, icon: '', logo: lovableLogo, focus: 'AI web app prototyping' },
+    { name: 'Bolt AI', level: 100, icon: '', logo: boltLogo, focus: 'Browser-based app development' },
+    { name: 'Codex', level: 100, icon: '', logo: codexLogo, focus: 'Coding agent workflows' },
+    { name: 'Claude', level: 100, icon: '', logo: claudeLogo, focus: 'AI-assisted coding and analysis' },
+    { name: 'Anthropic', level: 100, icon: '', logo: anthropicLogo, focus: 'Claude tooling and APIs' },
+    { name: 'OpenAI', level: 100, icon: '', logo: openaiLogo, focus: 'AI tooling and APIs' },
     { name: 'Git & GitHub', level: 97, icon: '🔀', focus: 'Branching, PRs, CI/CD' },
     { name: 'VS Code', level: 100, icon: '📝', focus: 'Extensions, Debugging' },
     { name: 'Postman', level: 95, icon: '🧪', focus: 'API Testing, Collections' },
@@ -88,10 +96,10 @@ export default function Skills() {
                 <section key={index} id={duplicate ? undefined : "skills-category-" + index} className="skills-slide" data-duplicate={duplicate} aria-hidden={duplicate || undefined}>
                   <h3>{category}</h3>
                   <ul className="skills-grid">
-                    {skills.map(({ name, icon, focus, level }) => (
+                    {skills.map(({ name, icon, logo, focus, level }) => (
                       <li className="skills-tile" key={name}>
                         <div className="skills-tile-details">
-                          <span aria-hidden="true">{icon}</span>
+                          {logo ? <img className="skills-brand-icon" src={logo} alt="" width={28} height={28} /> : <span aria-hidden="true">{icon}</span>}
                           <div><strong>{name}</strong><p>{focus}</p></div>
                           {level !== undefined && <small>{level}%</small>}
                         </div>
