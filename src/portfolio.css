@@ -347,7 +347,7 @@ body {
 
 .projects-section { padding-block: clamp(3rem, 7vw, 6rem); }
 .projects-section h2 { font: 400 clamp(2.5rem, 5vw, 4rem)/1 "Instrument Serif", Georgia, serif; margin: 0 0 1.25rem; }
-.project-card { max-width: 44rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); transition: border-color .22s, box-shadow .22s; }
+.project-card { min-width: 0; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); transition: border-color .22s, box-shadow .22s; }
 .project-card:hover, .project-card:focus-within { border-color: var(--accent); box-shadow: var(--shadow); }
 .project-card a { display: block; border-radius: inherit; color: var(--ink); text-decoration: none; }
 .project-card img { display: block; width: 100%; height: auto; border-radius: 1rem 1rem 0 0; border-bottom: 1px solid var(--line); }
@@ -400,3 +400,8 @@ body {
 
 .skills-brand-icon { flex: 0 0 28px; object-fit: contain; padding: 3px; border-radius: .4rem; background: #fff; }
 
+
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+@media (max-width: 40rem) {
+  .project-grid { grid-template-columns: minmax(0, 1fr); }
+}
