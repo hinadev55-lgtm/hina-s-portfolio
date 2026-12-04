@@ -376,7 +376,7 @@ body {
 
 @media (prefers-reduced-motion: no-preference) {
   .skills-viewport { overflow: hidden; }
-  .skills-track { display: flex; animation: skills-walk 40s infinite; }
+  .skills-track { display: flex; animation: skills-walk 16s infinite; }
   .skills-slide, .skills-slide[data-duplicate="true"] { display: block; flex: 0 0 100%; min-width: 0; }
 }
 

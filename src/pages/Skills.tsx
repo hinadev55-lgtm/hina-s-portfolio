@@ -35,6 +35,7 @@ const skillCategories: Record<string, { name: string; level?: number; icon: stri
 
 const categories = Object.entries(skillCategories)
 const slides = [...categories, categories[0]]
+const slideDurationMs = 4000
 
 export default function Skills() {
   const track = useRef<HTMLDivElement>(null)
@@ -72,7 +73,7 @@ export default function Skills() {
           ))}
         </div>
         <div className="skills-viewport">
-          <div id="skills-track" className="skills-track" ref={track}>
+          <div id="skills-track" className="skills-track" ref={track} style={{ animationDuration: slideDurationMs * categories.length + "ms" }}>
             {slides.map(([category, skills], index) => {
               const duplicate = index === categories.length
               return (
