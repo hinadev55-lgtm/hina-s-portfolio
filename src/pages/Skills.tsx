@@ -40,7 +40,7 @@ const slideDurationMs = 4000
 export default function Skills() {
   const track = useRef<HTMLDivElement>(null)
   const [active, setActive] = useState(0)
-  const slideDuration = 10000
+  const slideDuration = slideDurationMs
 
   useEffect(() => {
     const timer = window.setInterval(() => {
