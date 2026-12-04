@@ -1,14 +1,14 @@
-import serviceDeskLanding from './service-desk-landing.jpg'
+import bankfloLanding from './bankflo-landing.jpg'
 import projectManagementLanding from './smart-project-management-landing.jpg'
 import northStarLanding from './northstar-ai-landing.jpg'
 import appointmentLanding from './online-appointment-landing.jpg'
 
 const projects = [
   {
-    title: 'Service Desk',
-    url: 'https://service-desk-jet.vercel.app',
-    screenshot: serviceDeskLanding,
-    description: 'Support platform with separate sign-in roles for customers, support agents, and administrators.',
+    title: 'BankFlow',
+    url: 'https://bankflo.vercel.app/',
+    screenshot: bankfloLanding,
+    description: 'Bank branch queue management for appointments, walk-ins, and customer updates.',
   },
   {
     title: 'Smart Project Management System',
@@ -18,9 +18,9 @@ const projects = [
   },
   {
     title: 'North Star AI',
-    url: 'https://northstar-ai.vercel.app/',
+    url: 'https://northstar-ai-chi.vercel.app/',
     screenshot: northStarLanding,
-    description: 'Turns personal goals into daily habits with AI.',
+    description: 'Workspace for AI teams, task handoffs, and human approvals.',
   },
   {
     title: 'Online Appointment System',
